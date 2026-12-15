@@ -1,0 +1,20 @@
+body {
+  background-color: #f4f6f9;
+}
+
+main h1 {
+  font-weight: 600;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.table td:nth-child(2) {
+  font-weight: 500;
+}
+
+.card {
+  border: none;
+}

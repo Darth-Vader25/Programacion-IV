@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Agregar libro{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-4">Agregar libro</h1>
+        {% include "_formulario.html" %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
