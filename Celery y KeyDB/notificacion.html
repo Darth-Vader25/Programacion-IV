@@ -1,0 +1,54 @@
+{#
+  Correo HTML. Los clientes de correo ignoran las hojas de estilo externas,
+  por eso los estilos van en línea y se usan tablas para el diseño.
+  Jinja2 escapa automáticamente las variables porque el archivo es .html.
+#}
+{% set color = "#198754" if accion == "agregado" else "#dc3545" %}
+{% set titulo_correo = "Libro agregado" if accion == "agregado" else "Libro eliminado" %}
+{% set detalles = [
+  ("ID", libro.id),
+  ("Título", libro.titulo),
+  ("Autor", libro.autor),
+  ("Género", libro.genero),
+  ("Estado de lectura", libro.estado_lectura),
+] %}
+<!doctype html>
+<html lang="es">
+<body style="margin:0; padding:0; background:#f4f6f9; font-family:Arial, Helvetica, sans-serif; color:#212529;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center" style="padding:24px;">
+        <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:8px;">
+          <tr>
+            <td style="background:#212529; color:#ffffff; padding:16px 24px; border-radius:8px 8px 0 0; font-size:18px;">
+              📚 Biblioteca Personal
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px;">
+              <h1 style="font-size:20px; margin:0 0 12px; color:{{ color }};">{{ titulo_correo }}</h1>
+              <p style="margin:0 0 16px;">
+                {% if accion == "agregado" %}Se agregó un libro a tu biblioteca.{% else %}Se eliminó un libro de tu biblioteca.{% endif %}
+              </p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                {% for etiqueta, valor in detalles %}
+                  <tr>
+                    <td style="padding:6px 0; color:#6c757d; width:160px;">{{ etiqueta }}</td>
+                    <td style="padding:6px 0; font-weight:bold;">{{ valor }}</td>
+                  </tr>
+                {% endfor %}
+              </table>
+
+              <p style="color:#6c757d; font-size:12px; margin:24px 0 0;">
+                Fecha: {{ libro.fecha[:19]|replace("T", " ") }} (UTC)
+              </p>
+            </td>
+          </tr>
+        </table>
+        <p style="color:#6c757d; font-size:12px; margin-top:16px;">Mensaje automático. No respondas a este correo.</p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

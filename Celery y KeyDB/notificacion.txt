@@ -1,0 +1,10 @@
+{% if accion == "agregado" %}Se agregó un libro a tu biblioteca personal.{% else %}Se eliminó un libro de tu biblioteca personal.{% endif %}
+
+Título: {{ libro.titulo }}
+Autor: {{ libro.autor }}
+Género: {{ libro.genero }}
+Estado de lectura: {{ libro.estado_lectura }}
+ID: {{ libro.id }}
+Fecha: {{ libro.fecha[:19]|replace("T", " ") }} (UTC)
+
+Este es un mensaje automático de Biblioteca Personal.
