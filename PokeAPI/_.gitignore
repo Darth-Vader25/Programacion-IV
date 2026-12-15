@@ -1,0 +1,4 @@
+.cache_pokeapi/
+resultados/
+venv/
+__pycache__/
