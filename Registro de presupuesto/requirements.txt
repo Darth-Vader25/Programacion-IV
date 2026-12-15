@@ -1,0 +1,2 @@
+# Sin dependencias externas.
+# Usa solo la biblioteca estándar de Python 3.9 o superior (sqlite3, dataclasses, argparse, unittest).
