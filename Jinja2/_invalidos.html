@@ -1,0 +1,11 @@
+{# Espera la variable: invalidos (lista de textos). Sin elementos, no muestra nada. #}
+{% if invalidos %}
+  <div class="alert alert-warning">
+    <strong>{{ invalidos|length }} registro(s) con estructura incorrecta fueron omitidos:</strong>
+    <ul class="mb-0">
+      {% for linea in invalidos %}
+        <li><code>{{ linea }}</code></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

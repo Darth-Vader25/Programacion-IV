@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Buscar{% endblock %}
+
+{% block contenido %}
+<h1 class="h3 mb-3">Buscar libros</h1>
+
+<form class="card card-body shadow-sm mb-4" method="get" action="{{ url_for('buscar') }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label for="criterio" class="form-label">Buscar por</label>
+      <select id="criterio" name="criterio" class="form-select">
+        {% for valor, etiqueta in criterios.items() %}
+          <option value="{{ valor }}" {% if valor == criterio %}selected{% endif %}>{{ etiqueta }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label for="texto" class="form-label">Texto</label>
+      <input type="search" id="texto" name="texto" value="{{ texto }}"
+             class="form-control" placeholder="Ej. García Márquez" required>
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-primary w-100" type="submit">Buscar</button>
+    </div>
+  </div>
+</form>
+
+{% if buscado %}
+  {% include "_invalidos.html" %}
+
+  <p class="text-muted">
+    Resultados para <strong>{{ criterios.get(criterio, criterio) }}</strong>
+    que contienen «{{ texto }}»:
+    <span class="fw-semibold">{{ resultados|length }}</span>
+  </p>
+
+  {% if resultados %}
+    {% with libros = resultados %}
+      {% include "_tabla_libros.html" %}
+    {% endwith %}
+  {% else %}
+    <div class="alert alert-info">
+      No hay libros que coincidan con «{{ texto }}». Prueba con otro criterio o texto.
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

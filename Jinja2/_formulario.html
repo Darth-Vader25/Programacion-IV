@@ -1,0 +1,32 @@
+{#
+  Formulario compartido por agregar.html y editar.html.
+  Espera: action, boton, valores (dict), errores (dict por campo), estados (lista).
+#}
+{% from "macros.html" import campo %}
+
+<form method="post" action="{{ action }}" novalidate>
+  {{ campo("titulo", "Título", 200, valores, errores) }}
+  {{ campo("autor", "Autor", 150, valores, errores) }}
+  {{ campo("genero", "Género", 100, valores, errores) }}
+
+  <div class="mb-4">
+    <label for="estado_lectura" class="form-label">Estado de lectura</label>
+    <select id="estado_lectura" name="estado_lectura"
+            class="form-select{% if errores.get('estado_lectura') %} is-invalid{% endif %}">
+      <option value="">Elige una opción…</option>
+      {# Las opciones salen de la lista de la ruta; la opción actual queda seleccionada #}
+      {% for estado in estados %}
+        <option value="{{ estado }}"
+                {% if valores['estado_lectura'] == estado %}selected{% endif %}>{{ estado }}</option>
+      {% endfor %}
+    </select>
+    {% if errores.get('estado_lectura') %}
+      <div class="invalid-feedback">{{ errores['estado_lectura'] }}</div>
+    {% endif %}
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ boton }}</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('listar') }}">Cancelar</a>
+  </div>
+</form>

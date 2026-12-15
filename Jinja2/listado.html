@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Listado{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Mis libros</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{{ url_for('buscar') }}">Buscar</a>
+    <a class="btn btn-primary" href="{{ url_for('agregar') }}">+ Agregar libro</a>
+  </div>
+</div>
+
+{% include "_invalidos.html" %}
+
+{% if libros %}
+  <p class="text-muted small">Total: {{ libros|length }} libro(s)</p>
+  {% include "_tabla_libros.html" %}
+{% elif cargado and not invalidos %}
+  {# Solo se muestra si la consulta funcionó y no hay libros #}
+  <div class="alert alert-info">
+    Aún no tienes libros registrados.
+    <a href="{{ url_for('agregar') }}">Agrega el primero</a>.
+  </div>
+{% endif %}
+{% endblock %}

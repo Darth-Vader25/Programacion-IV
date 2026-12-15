@@ -1,0 +1,29 @@
+{#
+  Macros reutilizables. Se importan con:
+    {% from "macros.html" import campo, badge_estado %}
+#}
+
+{# Campo de texto con etiqueta, valor conservado y mensaje de error #}
+{% macro campo(nombre, etiqueta, maxlen, valores, errores) %}
+  <div class="mb-3">
+    <label for="{{ nombre }}" class="form-label">{{ etiqueta }}</label>
+    <input type="text" id="{{ nombre }}" name="{{ nombre }}"
+           value="{{ valores[nombre] }}" maxlength="{{ maxlen }}"
+           class="form-control{% if errores.get(nombre) %} is-invalid{% endif %}">
+    {% if errores.get(nombre) %}
+      <div class="invalid-feedback">{{ errores[nombre] }}</div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# Insignia de color según el estado de lectura #}
+{% macro badge_estado(estado) %}
+  {% if estado == "Leído" %}
+    {% set clase = "bg-success" %}
+  {% elif estado == "Leyendo" %}
+    {% set clase = "bg-primary" %}
+  {% else %}
+    {% set clase = "bg-secondary" %}
+  {% endif %}
+  <span class="badge {{ clase }}">{{ estado }}</span>
+{% endmacro %}
